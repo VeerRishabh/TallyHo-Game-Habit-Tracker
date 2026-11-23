@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      // any signed-in (anonymous) user can read profiles, so friend-code search and the leaderboard work
+      allow read: if request.auth != null;
+      // you can only create/change/delete your own profile
+      allow create, update, delete: if request.auth != null && request.auth.uid == uid;
+
+      // your friend list is private to you
+      match /friends/{friendId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+# If your GitHub repo is public, uncomment the next line so your Firebase config isn't published:
+# app/google-services.json
