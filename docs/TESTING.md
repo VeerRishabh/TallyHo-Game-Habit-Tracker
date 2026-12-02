@@ -8,7 +8,7 @@ Fill in the **Result** column as you test on a real device/emulator. Screenshot 
 | HabitRepositoryTest (6) | JVM unit | test/data | add/trim, update, complete/undo, no duplicates, XP stored, cascade delete |
 | StreakCalculatorTest (5) | JVM unit | test/data | basic current/longest streak rules |
 | StreakCalculatorEdgeCaseTest (5) | JVM unit | test/data | single day, yesterday-only, gaps, 100 days, 2-day miss |
-| GamificationTest (8) | JVM unit | test/data | XP awards, streak cap, weather bonus, level thresholds, progress, badges |
+| GamificationTest (12) | JVM unit | test/data | XP awards, streak cap, weather bonus, levels, quest bonuses, perfect days, badges, titles, buddies, daily quests |
 | ReminderTimeTest (4) | JVM unit | test/work | minutes until next reminder |
 | WeatherRepositoryTest (9) | JVM unit | test/data | geocode + forecast, 30-min cache, force refresh, city not found, offline fallback, weather codes |
 | FriendCodeTest / LeaderboardTest / SocialRepositoryTest (15) | JVM unit | test/social | code format, ranking and ties, join, add/duplicate/limit/self, leave (**Part B only**) |
@@ -51,6 +51,15 @@ Fill in the **Result** column as you test on a real device/emulator. Screenshot 
 | 31 | *(Part B)* Tick a habit, wait ~3 s, tap Refresh on the friend's phone | Your XP updated | |
 | 32 | *(Part B)* Airplane mode on Friends tab | "Couldn't reach the leaderboard", no crash | |
 | 33 | *(Part B)* Leave leaderboard | Profile removed; friend no longer sees you | |
+| 34 | Check in on a habit | Confetti, a short vibration, the snackbar with Undo, and the XP bar animates up | |
+| 35 | Daily quests card | "Check in" quest ticks after one habit, "half" after half, "perfect day" after all | |
+| 36 | Finish every habit in a day | Perfect-day message on the player card and the Perfect Day badge unlocks | |
+| 37 | Reach 50 XP | Level-up pop-up appears once with confetti; it does not reappear after restarting the app | |
+| 38 | Undo a check-in that completed a quest | XP drops by the check-in XP and the quest bonus | |
+| 39 | Restart the app with existing progress | No level-up pop-up appears at start-up | |
+| 40 | Settings > Family-safe mode on | Weather card and Friends tab disappear; no network use | |
+| 41 | Family-safe mode off again | Weather card and Friends tab return | |
+| 42 | Look at the launcher | The purple Tallyho icon shows (round and square launcher shapes) | |
 
 ## Bugs found and fixed in week 7
 1. **App left open past midnight showed yesterday's ticks.** "Today" was only recalculated when the database changed.

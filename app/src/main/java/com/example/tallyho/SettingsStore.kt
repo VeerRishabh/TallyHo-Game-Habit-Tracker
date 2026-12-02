@@ -32,6 +32,24 @@ class SettingsStore(context: Context, defaultDark: Boolean) {
     private val _reminderHour = MutableStateFlow(prefs.getInt("reminder_hour", 20))
     val reminderHour: StateFlow<Int> = _reminderHour
 
+    // Family-safe mode: no internet features (weather, friends). Handy for younger players.
+    private val _familyMode = MutableStateFlow(prefs.getBoolean("family_mode", false))
+    val familyMode: StateFlow<Boolean> = _familyMode
+
+    fun setFamilyMode(value: Boolean) {
+        prefs.edit().putBoolean("family_mode", value).apply()
+        _familyMode.value = value
+    }
+
+    // The highest level already celebrated, so the level-up pop-up shows only once per level
+    private val _lastLevel = MutableStateFlow(prefs.getInt("last_level", 0))
+    val lastLevel: StateFlow<Int> = _lastLevel
+
+    fun setLastLevel(value: Int) {
+        prefs.edit().putInt("last_level", value).apply()
+        _lastLevel.value = value
+    }
+
     fun setReminder(enabled: Boolean, hour: Int) {
         prefs.edit().putBoolean("reminder_on", enabled).putInt("reminder_hour", hour).apply()
         _reminderEnabled.value = enabled

@@ -37,6 +37,7 @@ import com.example.tallyho.HabitViewModel
 fun SettingsScreen(vm: HabitViewModel) {
     val context = LocalContext.current
     val dark by vm.settings.darkTheme.collectAsStateWithLifecycle()
+    val family by vm.settings.familyMode.collectAsStateWithLifecycle()
     val savedCity by vm.settings.city.collectAsStateWithLifecycle()
     var cityInput by remember(savedCity) { mutableStateOf(savedCity) }
     val reminderOn by vm.settings.reminderEnabled.collectAsStateWithLifecycle()
@@ -77,6 +78,11 @@ fun SettingsScreen(vm: HabitViewModel) {
         Spacer(Modifier.height(16.dp))
 
         SettingRow("Dark theme") { Switch(checked = dark, onCheckedChange = { vm.setDark(it) }) }
+        SettingRow("Family-safe mode") { Switch(checked = family, onCheckedChange = { vm.setFamilyMode(it) }) }
+        Text(
+            "Turns off the weather card and the Friends tab, so nothing is sent over the internet. Good for younger players.",
+            style = MaterialTheme.typography.bodySmall
+        )
         SettingRow("Daily reminder") { Switch(checked = reminderOn, onCheckedChange = { onReminderToggle(it) }) }
 
         SettingRow("Reminder time") {

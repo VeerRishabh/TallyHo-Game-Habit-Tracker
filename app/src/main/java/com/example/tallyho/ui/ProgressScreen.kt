@@ -106,7 +106,10 @@ fun ProgressScreen(vm: HabitViewModel) {
 
         Spacer(Modifier.height(24.dp))
         Text("Trophies", style = MaterialTheme.typography.titleMedium)
-        Text("Level ${game.level} \u00B7 ${game.totalXp} XP", style = MaterialTheme.typography.bodyMedium)
+        Text(
+            "Level ${game.level} ${game.title} \u00B7 ${game.totalXp} XP \u00B7 ${game.perfectDays} perfect days",
+            style = MaterialTheme.typography.bodyMedium
+        )
         Spacer(Modifier.height(8.dp))
         game.badges.chunked(2).forEach { pair ->
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

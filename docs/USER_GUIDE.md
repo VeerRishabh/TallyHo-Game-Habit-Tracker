@@ -4,7 +4,10 @@
 **Check in:** tick the box on a habit's card. You earn XP (10 + a streak bonus). Tap **Undo** in the message at the bottom if it was a mistake.
 **Edit / delete:** use the pencil and bin icons on the card. Deleting asks you to confirm and removes the history.
 **Streaks:** the 🔥 line shows your current streak. Miss a whole day and it resets; today doesn't count against you until midnight.
-**Levels and XP:** the bar under the progress bar shows your level. Keep checking in to level up.
+**Your player card:** the purple card on Today shows your level, rank title, XP bar and a buddy that grows as you level up (Egg, Chick, Fox, Owl, then Dragon). Check in to earn XP and watch the bar fill.
+**Daily quests:** three small goals each day (check in once, finish half your habits, finish them all). Completing them adds bonus XP automatically.
+**Level up:** when you reach a new level you get a celebration pop-up.
+**Family-safe mode:** in Settings, switch it on to turn off the weather card and the Friends tab so nothing is sent over the internet.
 **Weather:** in **Settings** type your city and tap **Save**. Today shows the weather with a tip for outdoor habits. Check in during
 rain, snow, storms, freezing or very hot weather for **+5 bonus XP**. Offline, you'll see the last update.
 **Details:** tap a card to see current / longest / total and the last 28 days.

@@ -6,7 +6,9 @@ build streaks, earn XP and badges, check the weather for outdoor habits, and (op
 ## Features
 - Add, edit and delete habits (name + colour); one-tap daily check-in with Undo
 - Current and longest streaks, milestone messages at 7 / 30 / 100 days
-- **Gamification:** XP for every check-in (streak bonus), levels, and badges (First Step, Week Warrior, Month Master, Centurion, Dedicated, Storm Warrior)
+- **Game look and feel:** purple-and-yellow theme matching the app icon, a player card with a buddy that grows as you level up (Egg, Chick, Fox, Owl, Dragon), animated XP bar, confetti and haptic feedback on check-in
+- **Gamification:** XP for every check-in (streak bonus), levels with rank titles, **daily quests** with bonus XP, a level-up celebration, and nine badges (see `docs/GAMIFICATION.md`)
+- **All ages:** positive-only messages (no guilt or penalties), no ads, no purchases, no gambling-style rewards, and a **Family-safe mode** that turns off all internet features
 - **Weather (internet):** today's weather for your city from the Open-Meteo API, cached for offline use, with a tip for outdoor habits
 - **Weather bonus:** extra XP for checking in during harsh weather ("Storm Warrior")
 - **Friends leaderboard (internet, optional):** anonymous sign-in, friend codes, compare XP / level / best streak (Firebase)
@@ -32,7 +34,7 @@ The app runs fully without Firebase; the Friends tab shows a friendly error unti
 Follow `docs/FIREBASE_SETUP.md` (about 15 minutes) to switch it on.
 
 ### Tests
-Right-click `app/src/test` > **Run Tests** (59 JVM tests, no device needed) and `app/src/androidTest` > **Run Tests** (needs an emulator).
+Right-click `app/src/test` > **Run Tests** (56 JVM tests, no device needed) and `app/src/androidTest` > **Run Tests** (7 tests, needs an emulator). 63 automated tests in total.
 
 ### If Gradle sync fails
 - Make sure Android Studio uses JDK 17 or newer (Settings > Build > Gradle > Gradle JDK: *jbr-17*, *jbr-21* or similar).

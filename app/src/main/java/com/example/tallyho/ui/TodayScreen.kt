@@ -1,5 +1,6 @@
 package com.example.tallyho.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,10 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -24,7 +26,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -34,7 +35,9 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,6 +46,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -50,7 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.tallyho.HabitUi
 import com.example.tallyho.HabitViewModel
-import com.example.tallyho.data.GameState
+import com.example.tallyho.R
 import com.example.tallyho.data.Habit
 import kotlinx.coroutines.launch
 
@@ -59,48 +65,77 @@ fun TodayScreen(vm: HabitViewModel, onOpen: (Long) -> Unit) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     val game by vm.game.collectAsStateWithLifecycle()
     val milestone by vm.milestone.collectAsStateWithLifecycle()
+    val levelUp by vm.levelUp.collectAsStateWithLifecycle()
     val weatherState by vm.weather.collectAsStateWithLifecycle()
+    val family by vm.settings.familyMode.collectAsStateWithLifecycle()
+
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
     var showAdd by remember { mutableStateOf(false) }
     var toEdit by remember { mutableStateOf<Habit?>(null) }
     var toDelete by remember { mutableStateOf<Habit?>(null) }
+    var confetti by remember { mutableIntStateOf(0) }
+
+    // Celebrate level-ups and milestones with confetti
+    LaunchedEffect(levelUp) { if (levelUp != null) confetti++ }
+    LaunchedEffect(milestone) { if (milestone != null) confetti++ }
 
     val doneCount = state.habits.count { it.doneToday }
     val total = state.habits.size
 
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
-        floatingActionButton = {
-            FloatingActionButton(onClick = { showAdd = true }) {
-                Icon(Icons.Default.Add, contentDescription = "Add habit")
-            }
-        }
-    ) { pad ->
-        Column(Modifier.padding(pad).padding(horizontal = 16.dp)) {
-            Text("Today", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-            Text("$doneCount of $total done", style = MaterialTheme.typography.bodyMedium)
-            Spacer(Modifier.height(8.dp))
-            LinearProgressIndicator(
-                progress = { if (total == 0) 0f else doneCount.toFloat() / total },
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(16.dp))
-            WeatherCard(weatherState, onRetry = { vm.loadWeather(force = true) })
-            Spacer(Modifier.height(16.dp))
-            LevelBar(game)
-            Spacer(Modifier.height(16.dp))
-
-            if (state.habits.isEmpty()) {
-                Column {
-                    Text("No habits yet", style = MaterialTheme.typography.titleMedium)
-                    Text("Tap the + button to add your first habit and start a streak.")
+    Box(Modifier.fillMaxSize()) {
+        Scaffold(
+            snackbarHost = { SnackbarHost(snackbar) },
+            floatingActionButton = {
+                FloatingActionButton(onClick = { showAdd = true }) {
+                    Icon(Icons.Default.Add, contentDescription = "Add habit")
                 }
-            } else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(bottom = 88.dp)
-                ) {
+            }
+        ) { pad ->
+            LazyColumn(
+                modifier = Modifier.padding(pad).padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(bottom = 96.dp)
+            ) {
+                item {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(R.drawable.tallyho_logo),
+                            contentDescription = "TallyHo logo",
+                            modifier = Modifier.size(48.dp)
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                "Today",
+                                style = MaterialTheme.typography.headlineMedium,
+                                modifier = Modifier.semantics { heading() }
+                            )
+                            Text("$doneCount of $total done", style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                }
+                item { HeroCard(game, doneCount, total) }
+                item { QuestsCard(doneCount, total) }
+                if (!family) {
+                    item { WeatherCard(weatherState, onRetry = { vm.loadWeather(force = true) }) }
+                }
+                item {
+                    Text(
+                        "Your habits",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                }
+                if (state.habits.isEmpty()) {
+                    item {
+                        Column {
+                            Text("No habits yet", style = MaterialTheme.typography.titleMedium)
+                            Text("Tap the + button to add your first habit and start a streak.")
+                        }
+                    }
+                } else {
                     items(state.habits, key = { it.habit.id }) { item ->
                         HabitCard(
                             item = item,
@@ -110,10 +145,12 @@ fun TodayScreen(vm: HabitViewModel, onOpen: (Long) -> Unit) {
                             onToggle = { checked ->
                                 vm.setDone(item, checked)
                                 if (checked) {
+                                    confetti++
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     scope.launch {
                                         snackbar.currentSnackbarData?.dismiss()
                                         val result = snackbar.showSnackbar(
-                                            message = "${item.habit.name} done",
+                                            message = "${item.habit.name} done \u2013 nice one!",
                                             actionLabel = "Undo",
                                             duration = SnackbarDuration.Short
                                         )
@@ -126,6 +163,7 @@ fun TodayScreen(vm: HabitViewModel, onOpen: (Long) -> Unit) {
                 }
             }
         }
+        ConfettiBurst(confetti)
     }
 
     if (showAdd) {
@@ -147,6 +185,8 @@ fun TodayScreen(vm: HabitViewModel, onOpen: (Long) -> Unit) {
             onSave = { name, color -> vm.updateHabit(habit, name, color); toEdit = null }
         )
     }
+
+    levelUp?.let { level -> LevelUpDialog(level, onDismiss = { vm.dismissLevelUp() }) }
 
     milestone?.let { message ->
         AlertDialog(
@@ -181,7 +221,7 @@ private fun HabitCard(
             Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(Modifier.size(14.dp).clip(CircleShape).background(Color(item.habit.colorArgb)))
+            Box(Modifier.size(16.dp).clip(CircleShape).background(Color(item.habit.colorArgb)))
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                 Text(item.habit.name, style = MaterialTheme.typography.titleMedium)
                 Text(
@@ -203,21 +243,5 @@ private fun HabitCard(
                 Icon(Icons.Default.Delete, contentDescription = "Delete ${item.habit.name}")
             }
         }
-    }
-}
-
-@Composable
-private fun LevelBar(game: GameState) {
-    Column(
-        Modifier.semantics(mergeDescendants = true) {
-            contentDescription = "Level ${game.level}, ${game.totalXp} experience points, ${game.xpToNext} to next level"
-        }
-    ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Level ${game.level}", style = MaterialTheme.typography.titleSmall)
-            Text("${game.totalXp} XP \u00B7 ${game.xpToNext} to next level", style = MaterialTheme.typography.bodySmall)
-        }
-        Spacer(Modifier.height(4.dp))
-        LinearProgressIndicator(progress = { game.levelProgress }, modifier = Modifier.fillMaxWidth())
     }
 }

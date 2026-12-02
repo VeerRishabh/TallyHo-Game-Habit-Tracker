@@ -53,12 +53,13 @@ fun TallyHoApp(vm: HabitViewModel = viewModel()) {
     TallyHoTheme(dark = dark) {
         val nav = rememberNavController()
         val route = nav.currentBackStackEntryAsState().value?.destination?.route
+        val family by vm.settings.familyMode.collectAsStateWithLifecycle()
         val tabs = listOf(
             Tab("today", "Today", Icons.Default.CheckCircle),
             Tab("progress", "Progress", Icons.Default.DateRange),
             Tab("friends", "Friends", Icons.Default.Person),
             Tab("settings", "Settings", Icons.Default.Settings)
-        )
+        ).filter { !(family && it.route == "friends") }
 
         Scaffold(
             bottomBar = {

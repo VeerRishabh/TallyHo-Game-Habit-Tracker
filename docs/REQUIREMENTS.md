@@ -27,6 +27,10 @@ A student or young professional who wants to build 3–8 daily habits, see their
 | FR13 | Weather bonus: extra XP (and a "Storm Warrior" badge) for checking in during harsh weather | Could |
 | FR14 | Friends leaderboard: join with a display name, share a friend code, add friends, compare XP/level/best streak | Could |
 | FR15 | Leave the leaderboard and delete server data | Should (if FR14) |
+| FR16 | Game-style interface: player card with a buddy that grows with the level, animated XP bar, confetti and haptic feedback | Should |
+| FR17 | Daily quests (check in, finish half, perfect day) that add bonus XP | Should |
+| FR18 | One-time level-up celebration with a rank title | Could |
+| FR19 | Family-safe mode that turns off weather and friends (no internet use) | Should |
 
 ## Non-functional requirements
 | ID | Requirement |
@@ -38,6 +42,7 @@ A student or young professional who wants to build 3–8 daily habits, see their
 | NFR5 | Internet is only used for the optional weather card and the optional friends leaderboard; both fail gracefully |
 | NFR6 | Privacy: friends only see display name, level, XP and best streak – habit names and history never leave the phone; sign-in is anonymous |
 | NFR7 | No ads and no tracking |
+| NFR8 | Suitable for all ages: positive-only messaging, no purchases or chance-based rewards, no penalties for missed days |
 
 ## Out of scope
 Email/password accounts, chat between friends, weekly/custom schedules (the frequency column is reserved for future work).

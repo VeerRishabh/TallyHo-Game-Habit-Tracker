@@ -95,6 +95,10 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
     init { loadWeather() }
 
     fun loadWeather(force: Boolean = false) {
+        if (settings.familyMode.value) { // family-safe mode: no internet use
+            _weather.value = WeatherState.NoCity
+            return
+        }
         val city = settings.city.value.trim()
         if (city.isEmpty()) {
             _weather.value = WeatherState.NoCity
@@ -157,8 +161,29 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
 
     // Gamification: XP, level and badges, recomputed whenever check-ins or streaks change
     val game: StateFlow<GameState> = combine(repo.completions, uiState) { completions, ui ->
-        Gamification.compute(completions, ui.habits.maxOfOrNull { it.longestStreak } ?: 0)
+        Gamification.compute(
+            completions,
+            ui.habits.map { it.habit },
+            ui.habits.maxOfOrNull { it.longestStreak } ?: 0
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GameState())
+
+    // Level-up celebration: shown once each time the level goes up (the last level is remembered on the phone)
+    private val _levelUp = MutableStateFlow<Int?>(null)
+    val levelUp: StateFlow<Int?> = _levelUp
+
+    init {
+        viewModelScope.launch {
+            game.collect { g ->
+                if (g.badges.isEmpty()) return@collect // placeholder state before the real data has loaded
+                val last = settings.lastLevel.value
+                if (last in 1 until g.level) _levelUp.value = g.level
+                settings.setLastLevel(g.level)
+            }
+        }
+    }
+
+    fun dismissLevelUp() { _levelUp.value = null }
 
     // ---- Friends leaderboard (Firebase, optional) ----
     private val socialStore = SocialStore(app)
@@ -172,7 +197,7 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             game.debounce(2_000).collect { g ->
                 val me = _social.value.me
-                if (socialStore.joined && me != null) {
+                if (socialStore.joined && me != null && !settings.familyMode.value) {
                     runCatching { socialRepo.pushStats(me, g.totalXp, g.level, g.bestStreak) }
                         .onSuccess { _social.value = _social.value.copy(me = it) }
                 }
@@ -288,6 +313,11 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
     fun clearMilestone() { _milestone.value = null }
 
     fun setDark(value: Boolean) = settings.setDark(value)
+
+    fun setFamilyMode(on: Boolean) {
+        settings.setFamilyMode(on)
+        loadWeather(force = true)
+    }
 
     fun setReminder(enabled: Boolean, hour: Int) {
         settings.setReminder(enabled, hour)
