@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "623092780962",
+    "project_id": "tallyho-ee219",
+    "storage_bucket": "tallyho-ee219.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:623092780962:android:ac7b5a4e24330c6fd96cfb",
+        "android_client_info": {
+          "package_name": "com.example.tallyho"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSMohxol5xL95NjCfqG3y4zJa02LnnnpE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
