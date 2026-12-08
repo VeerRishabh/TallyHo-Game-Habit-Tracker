@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.tallyho.HabitViewModel
+import com.example.tallyho.data.StreakTiers
 
 @Composable
 fun DetailScreen(vm: HabitViewModel, habitId: Long, onBack: () -> Unit) {
@@ -54,8 +55,8 @@ fun DetailScreen(vm: HabitViewModel, habitId: Long, onBack: () -> Unit) {
 
         Spacer(Modifier.height(16.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatCard("Current", "${item.currentStreak}", Modifier.weight(1f))
-            StatCard("Longest", "${item.longestStreak}", Modifier.weight(1f))
+            StatCard("Current", "${item.currentStreak}", Modifier.weight(1f), Color(StreakTiers.forStreak(item.currentStreak).colorArgb))
+            StatCard("Longest", "${item.longestStreak}", Modifier.weight(1f), Color(StreakTiers.forStreak(item.longestStreak).colorArgb))
             StatCard("Total", "${item.totalDone}", Modifier.weight(1f))
         }
 
@@ -87,10 +88,10 @@ fun DetailScreen(vm: HabitViewModel, habitId: Long, onBack: () -> Unit) {
 }
 
 @Composable
-private fun StatCard(label: String, value: String, modifier: Modifier) {
+private fun StatCard(label: String, value: String, modifier: Modifier, valueColor: Color = Color.Unspecified) {
     Card(modifier) {
         Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(value, style = MaterialTheme.typography.headlineMedium)
+            Text(value, style = MaterialTheme.typography.headlineMedium, color = valueColor)
             Text(label, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }
     }

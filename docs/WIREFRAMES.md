@@ -2,24 +2,46 @@
 
 Redraw these by hand or in Figma/draw.io for your report – lecturers like to see real sketches.
 
-## Today (home)
+## Home
 ```
 +------------------------------+
-| Today                        |
-| 2 of 4 done                  |
-| [=========-----------]       |
-| ⛅ 12°C Partly cloudy London |
-|   Great weather for a walk!  |
-| Level 3        240 XP        |
-| [======--------]             |
+|   ⛅ 12°C  Partly cloudy      |
+|   London      [Hide weather] |
 |                              |
-| (o) Read 20 min   [x] ✎ 🗑   |
-|     🔥 5-day streak          |
-| (o) Exercise      [ ] ✎ 🗑   |
-|     🔥 0-day streak          |
-|                        ( + ) |
+|         ,-----------.        |
+|        (   🐣 medal   )       |   <- rank medal image in the middle
+|         `---/ \-----'        |
+|          Explorer            |
+|   Level 3 · Chick buddy      |
+|  Level 3 [=====-----] Lv 4   |
+|  [2/4 done][ 7 ][ 3 perfect] |
+|  Today's habits  50%         |
+|  [=========-----------]      |
+|  [   Open my habits   ]      |
+|  Daily quests                |
+|  ✅ Check in      +5 XP      |
 +------------------------------+
-| Today|Progress|Friends|Sett. |
+| Home|Habits|Progress|Friends |
++------------------------------+
+```
+
+## Habits
+```
++------------------------------+
+| My habits   2 of 4 done      |
+| Colour key            [Hide] |
+|  red Fitness · orange Nutrit.|
+|  green Outdoors · blue Learn.|
+|  0  1+  3+  7+  14+  30+ 100+|
+| ● 💪 Fitness          1/2 done|
+| (💪) Run 20 min      7   (✓) ⋮|
+|  30 days [=======---] 73%    |
+| (💪) Swim            0   ( ) ⋮|
+|  30 days [==--------] 20%    |
+| ● 📚 Learning         0/1 done|
+| (📚) Read            0   ( ) ⋮|
+|  30 days [==--------] 20%    |
+|                        ( + ) |
 +------------------------------+
 ```
 
@@ -50,9 +72,19 @@ Redraw these by hand or in Figma/draw.io for your report – lecturers like to s
 +------------------------------+
 | Progress                     |
 | [ 78% ]        [ 64% ]       |
+| Progression   [7][14][30]    |
+| 4 |      ,-o                 |
+|   |   o-'     o--o   (solid  |
+|   |_o'   - - - - - -  = done|
+| 0 +-----------------  dashed |
+|   1 Nov   8 Nov   15 Nov     |
+| [Average][Best day][Trend]   |
 | Last 7 days (bar chart)      |
 |  ▂ ▅ █ ▃ █ █ ▆               |
-| Consistency heatmap (5 wks)  |
+| ‹   November 2026   ›        |
+| Mon Tue Wed Thu Fri Sat Sun  |
+| [1][2★][3][4★][5][6★][7]     |
+| gold★ perfect · green some   |
 | Trophies  Level 3 · 240 XP   |
 | [🌱 First] [🔥 Week]         |
 | [🏅 Month] [⛈ Storm]  (locked|

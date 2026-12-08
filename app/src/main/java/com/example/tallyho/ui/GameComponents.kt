@@ -10,7 +10,8 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,7 +23,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -39,82 +39,106 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tallyho.R
 import com.example.tallyho.data.Buddies
 import com.example.tallyho.data.GameState
 import com.example.tallyho.data.Quests
 import com.example.tallyho.data.XpCalculator
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** The big purple "player card": your buddy, level, rank and XP bar. Positive messages only, never guilt. */
+/** One medal image per rank (Seedling ... Legend). The ring colour changes and more gems appear as you rank up. */
+object RankImages {
+    private val ids = listOf(
+        R.drawable.rank_1, R.drawable.rank_2, R.drawable.rank_3, R.drawable.rank_4,
+        R.drawable.rank_5, R.drawable.rank_6, R.drawable.rank_7, R.drawable.rank_8
+    )
+
+    fun idFor(level: Int): Int = ids[XpCalculator.rankIndex(level)]
+}
+
+/** The big rank medal in the middle of the Home screen, with your buddy floating inside it. */
 @Composable
-fun HeroCard(game: GameState, doneCount: Int, total: Int) {
-    val animatedProgress by animateFloatAsState(game.levelProgress, animationSpec = tween(700), label = "xpProgress")
+fun RankMedal(game: GameState, modifier: Modifier = Modifier) {
     val bob = rememberInfiniteTransition(label = "buddyBob")
     val bobOffset by bob.animateFloat(
-        initialValue = -4f,
-        targetValue = 4f,
-        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        initialValue = -5f,
+        targetValue = 5f,
+        animationSpec = infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "bobOffset"
     )
-    val message = when {
-        total == 0 -> "Add a habit to start your adventure!"
-        doneCount == total -> "Perfect day! You\u2019re on fire!"
-        doneCount == 0 -> "Ready when you are, ${game.title}!"
-        else -> "Nice work! ${total - doneCount} to go."
-    }
-
     Box(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF9B4DFF), Color(0xFF5A12E8))))
-            .padding(16.dp)
+        modifier
+            .size(280.dp)
             .semantics(mergeDescendants = true) {
-                contentDescription = "Level ${game.level}, ${game.title}. ${game.totalXp} experience points. " +
-                    "${game.xpToNext} to the next level. $message"
+                contentDescription = "Rank ${game.title}, level ${game.level}. Your buddy is a ${game.buddy.name}."
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(RankImages.idFor(game.level)),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize()
+        )
+        Text(game.buddy.emoji, fontSize = 100.sp, modifier = Modifier.offset(y = (bobOffset - 12f).dp))
+    }
+}
+
+/** Animated progress bar to the next level, with the percentage. */
+@Composable
+fun XpBar(game: GameState, modifier: Modifier = Modifier) {
+    val animated by animateFloatAsState(game.levelProgress, animationSpec = tween(700), label = "xpProgress")
+    val percent = (game.levelProgress * 100).roundToInt()
+    Column(
+        modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {
+                contentDescription = "$percent percent of the way to level ${game.level + 1}. ${game.xpToNext} XP to go."
             }
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(76.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(game.buddy.emoji, fontSize = 40.sp, modifier = Modifier.offset(y = bobOffset.dp))
-            }
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    "Level ${game.level} \u00B7 ${game.title}",
-                    color = Color.White,
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(message, color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(8.dp))
-                LinearProgressIndicator(
-                    progress = { animatedProgress },
-                    modifier = Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp)),
-                    color = Color(0xFFFFD43B),
-                    trackColor = Color.White.copy(alpha = 0.25f)
-                )
-                Text(
-                    "${game.totalXp} XP \u00B7 ${game.xpToNext} to next level",
-                    color = Color.White.copy(alpha = 0.92f),
-                    style = MaterialTheme.typography.labelMedium
-                )
-            }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Level ${game.level}", style = MaterialTheme.typography.labelLarge)
+            Text("Level ${game.level + 1}", style = MaterialTheme.typography.labelLarge)
+        }
+        Spacer(Modifier.height(4.dp))
+        LinearProgressIndicator(
+            progress = { animated },
+            modifier = Modifier.fillMaxWidth().height(16.dp).clip(RoundedCornerShape(8.dp)),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "$percent% \u00B7 ${game.totalXp} XP \u00B7 ${game.xpToNext} to go",
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
+    }
+}
+
+@Composable
+fun StatTile(label: String, value: String, valueColor: Color, modifier: Modifier = Modifier) {
+    Card(modifier) {
+        Column(
+            Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(value, style = MaterialTheme.typography.headlineMedium, color = valueColor)
+            Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
         }
     }
 }
@@ -206,7 +230,7 @@ fun ConfettiBurst(trigger: Int) {
     if (progress.value < 1f) {
         Canvas(Modifier.fillMaxSize()) {
             val t = progress.value
-            val origin = Offset(this.size.width / 2f, this.size.height * 0.35f)
+            val origin = Offset(this.size.width / 2f, this.size.height * 0.4f)
             pieces.forEach { p ->
                 val x = origin.x + cos(p.angle) * p.speed * t
                 val y = origin.y + sin(p.angle) * p.speed * t + 900f * t * t // gravity

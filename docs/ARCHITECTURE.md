@@ -3,7 +3,7 @@
 ## Layers (MVVM + Repository)
 ```mermaid
 flowchart TD
-    UI["Compose screens\nToday · Detail · Progress · Friends · Settings"] -->|user actions| VM["HabitViewModel"]
+    UI["Compose screens\nHome · Habits · Detail · Progress · Friends · Settings"] -->|user actions| VM["HabitViewModel"]
     VM -->|"UiState / GameState / WeatherState / SocialState (StateFlow)"| UI
     VM --> Repo["HabitRepository"]
     Repo --> DAO["HabitDao"]
@@ -39,7 +39,7 @@ Cloud Firestore (friends only): `users/{uid}` = displayName, friendCode, xp, lev
 `users/{uid}/friends/{friendUid}` = addedAt.
 
 ## Data flow (ticking a habit)
-1. User taps the checkbox -> `TodayScreen` calls `vm.setDone(item, true)`.
+1. User taps the checkbox -> `HabitsScreen` calls `vm.setDone(item, true)`.
 2. ViewModel works out the XP (`XpCalculator.award`, with the weather bonus if the current weather is harsh) and calls
    `repo.setCompleted(...)` -> `dao.insertCompletion`.
 3. Room re-emits `observeCompletions()`; `combine` rebuilds `UiState` (streaks, rates) and `GameState` (XP, level, badges).

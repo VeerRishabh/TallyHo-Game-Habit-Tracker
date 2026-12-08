@@ -8,6 +8,9 @@ Fill in the **Result** column as you test on a real device/emulator. Screenshot 
 | HabitRepositoryTest (6) | JVM unit | test/data | add/trim, update, complete/undo, no duplicates, XP stored, cascade delete |
 | StreakCalculatorTest (5) | JVM unit | test/data | basic current/longest streak rules |
 | StreakCalculatorEdgeCaseTest (5) | JVM unit | test/data | single day, yesterday-only, gaps, 100 days, 2-day miss |
+| HabitCalendarTest (6) | JVM unit | test/data | calendar status rules (perfect, partial, none), habits that existed that day, month grid layout, month summary |
+| HabitSeriesTest (12) | JVM unit | test/data | line-chart points (window, done and goal counts), average, best day, trend, grouping by category and sorting |
+| HabitStyleTest (9) | JVM unit | test/data | streak colour tiers, habit categories, 30-day completion percentage, rank index |
 | GamificationTest (12) | JVM unit | test/data | XP awards, streak cap, weather bonus, levels, quest bonuses, perfect days, badges, titles, buddies, daily quests |
 | ReminderTimeTest (4) | JVM unit | test/work | minutes until next reminder |
 | WeatherRepositoryTest (9) | JVM unit | test/data | geocode + forecast, 30-min cache, force refresh, city not found, offline fallback, weather codes |
@@ -18,7 +21,7 @@ Fill in the **Result** column as you test on a real device/emulator. Screenshot 
 ## Manual test cases
 | # | Steps | Expected | Result |
 |---|-------|----------|--------|
-| 1 | Add habit "Read" | Appears on Today list, 0-day streak | |
+| 1 | Add habit "Read" | Appears on the Habits page, streak 0 (grey) | |
 | 2 | Add blank/space-only name | Add button stays disabled | |
 | 3 | Type 45 characters in name | Input stops at 40 | |
 | 4 | Tick habit | Checkbox ticked, snackbar with Undo, streak 1, XP +11 | |
@@ -34,8 +37,8 @@ Fill in the **Result** column as you test on a real device/emulator. Screenshot 
 | 14 | Reminder with all habits done | No notification | |
 | 15 | Toggle dark theme | All screens readable | |
 | 16 | Rotate device | State preserved | |
-| 17 | TalkBack on Today screen | Reads habit, streak, weather and level | |
-| 18 | Leave app open past midnight (or change device date) | Today list resets within ~30 s | |
+| 17 | TalkBack on Home and Habits screens | Reads habit, streak, weather and level | |
+| 18 | Leave app open past midnight (or change device date) | Home and Habits reset within ~30 s | |
 | 19 | Settings > enter a city > Save | Weather card shows temperature, conditions and tip | |
 | 20 | Enter a nonsense city | "couldn't find that city" message | |
 | 21 | Reopen app within 30 min | Weather shows instantly from cache | |
@@ -60,6 +63,27 @@ Fill in the **Result** column as you test on a real device/emulator. Screenshot 
 | 40 | Settings > Family-safe mode on | Weather card and Friends tab disappear; no network use | |
 | 41 | Family-safe mode off again | Weather card and Friends tab return | |
 | 42 | Look at the launcher | The purple Tallyho icon shows (round and square launcher shapes) | |
+| 43 | Open the app | Home shows weather at the top centre, the rank medal in the middle with the buddy, then the XP bar, stats, today's progress and quests | |
+| 44 | Tap "Hide weather" on Home | Weather card disappears and no weather request is made | |
+| 45 | Settings > Show weather on Home on | Weather card returns at the top of Home | |
+| 46 | Habits tab | Each habit shows an emblem, the 30-day percentage bar, a streak number and a round tick button | |
+| 47 | Streak colours | Number is grey at 0, blue 1-2, green 3-6, orange 7-13, red 14-29, purple 30-99, gold 100+ (check with test data or the unit tests) | |
+| 48 | Add a habit and pick each category | The emblem emoji and colour match the category; the colour guide at the bottom of Habits explains each colour | |
+| 49 | Edit a habit's category | Emblem and bar colour update | |
+| 50 | Level up to a new rank (levels 1 to 8) | The medal on Home changes colour and gains a gem | |
+| 51 | Habit card menu (three dots) | Edit and Delete work; delete asks for confirmation | |
+| 52 | Habits tab with habits of different types | Habits are grouped under category headings in key order, A-Z inside a group; each heading shows how many are done | |
+| 53 | Tick a habit | The group's "done" count on its heading goes up | |
+| 54 | Colour key at the top of Habits | Lists all six habit colours and the streak colours; Hide and Show work (and it stays hidden after rotating) | |
+| 55 | Progress > Progression chart with no habits | Chart shows a flat line at zero, no crash | |
+| 56 | Tick habits on several days (or use older data) | The solid line rises with habits completed; the dashed goal line matches the number of habits you had that day | |
+| 57 | Switch the chart between 7, 14 and 30 days | Chart redraws, date labels change, average and best day update | |
+| 58 | Trend tile | Shows Rising, Steady or Dipping, with an encouraging message when dipping | |
+| 59 | TalkBack on the chart | Reads the number of days, the average and the best day | |
+| 60 | Progress > Calendar after finishing every habit today | Today is gold with a star and an outline; the month line counts it as a perfect day | |
+| 61 | Tick some but not all habits on a day | That day is green; unticked days are grey | |
+| 62 | Calendar arrows | Previous month works, the next arrow is disabled on the current month, future days are faded | |
+| 63 | TalkBack on a calendar day | Reads the date and either "perfect day", "x of y habits done" or "no habits ticked" | |
 
 ## Bugs found and fixed in week 7
 1. **App left open past midnight showed yesterday's ticks.** "Today" was only recalculated when the database changed.

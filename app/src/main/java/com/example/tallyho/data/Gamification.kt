@@ -28,7 +28,10 @@ object XpCalculator {
     private val TITLES = listOf("Seedling", "Sprout", "Explorer", "Adventurer", "Hero", "Champion", "Master", "Legend")
 
     /** Friendly rank name for a level. */
-    fun title(level: Int): String = TITLES[(level - 1).coerceIn(0, TITLES.lastIndex)]
+    fun title(level: Int): String = TITLES[rankIndex(level)]
+
+    /** 0..7, used to pick the rank medal image and the number of gems on it. */
+    fun rankIndex(level: Int): Int = (level - 1).coerceIn(0, TITLES.lastIndex)
 }
 
 /** The little companion shown on the home screen; it grows as you level up. */

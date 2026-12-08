@@ -38,6 +38,7 @@ fun SettingsScreen(vm: HabitViewModel) {
     val context = LocalContext.current
     val dark by vm.settings.darkTheme.collectAsStateWithLifecycle()
     val family by vm.settings.familyMode.collectAsStateWithLifecycle()
+    val weatherOn by vm.settings.weatherEnabled.collectAsStateWithLifecycle()
     val savedCity by vm.settings.city.collectAsStateWithLifecycle()
     var cityInput by remember(savedCity) { mutableStateOf(savedCity) }
     val reminderOn by vm.settings.reminderEnabled.collectAsStateWithLifecycle()
@@ -77,6 +78,9 @@ fun SettingsScreen(vm: HabitViewModel) {
         }
         Spacer(Modifier.height(16.dp))
 
+        SettingRow("Show weather on Home") {
+            Switch(checked = weatherOn && !family, onCheckedChange = { vm.setWeatherEnabled(it) }, enabled = !family)
+        }
         SettingRow("Dark theme") { Switch(checked = dark, onCheckedChange = { vm.setDark(it) }) }
         SettingRow("Family-safe mode") { Switch(checked = family, onCheckedChange = { vm.setFamilyMode(it) }) }
         Text(

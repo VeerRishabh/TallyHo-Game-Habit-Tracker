@@ -32,6 +32,15 @@ class SettingsStore(context: Context, defaultDark: Boolean) {
     private val _reminderHour = MutableStateFlow(prefs.getInt("reminder_hour", 20))
     val reminderHour: StateFlow<Int> = _reminderHour
 
+    // Show the weather card on Home? (can be hidden from the card itself or switched here)
+    private val _weatherEnabled = MutableStateFlow(prefs.getBoolean("weather_on", true))
+    val weatherEnabled: StateFlow<Boolean> = _weatherEnabled
+
+    fun setWeatherEnabled(value: Boolean) {
+        prefs.edit().putBoolean("weather_on", value).apply()
+        _weatherEnabled.value = value
+    }
+
     // Family-safe mode: no internet features (weather, friends). Handy for younger players.
     private val _familyMode = MutableStateFlow(prefs.getBoolean("family_mode", false))
     val familyMode: StateFlow<Boolean> = _familyMode

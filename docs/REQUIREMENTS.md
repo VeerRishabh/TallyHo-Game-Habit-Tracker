@@ -18,7 +18,7 @@ A student or young professional who wants to build 3–8 daily habits, see their
 | FR4 | Undo a completion straight after ticking it | Should |
 | FR5 | Show the current streak and longest streak per habit | Must |
 | FR6 | Habit detail screen showing the last 28 days | Should |
-| FR7 | Progress screen: weekly/monthly completion %, 7-day chart, heatmap | Should |
+| FR7 | Progress screen: weekly/monthly completion %, 7-day chart, month calendar | Should |
 | FR8 | Daily reminder notification at a user-chosen hour | Should |
 | FR9 | Milestone message at 7, 30 and 100 day streaks | Could |
 | FR10 | Light and dark theme switch | Could |
@@ -31,6 +31,15 @@ A student or young professional who wants to build 3–8 daily habits, see their
 | FR17 | Daily quests (check in, finish half, perfect day) that add bonus XP | Should |
 | FR18 | One-time level-up celebration with a rank title | Could |
 | FR19 | Family-safe mode that turns off weather and friends (no internet use) | Should |
+| FR20 | Home page with the rank medal image in the middle and weather at the top centre | Should |
+| FR21 | Weather can be switched off (from the weather card or in Settings) | Should |
+| FR22 | Habits on their own page as game cards with a 30-day percentage bar | Should |
+| FR23 | Streak shown as a number whose colour changes with its length | Could |
+| FR24 | A habit's colour is its category, with an in-app colour guide | Could |
+| FR25 | Habits are sorted into groups by type (category) with a heading per group | Should |
+| FR26 | The colour key (what each habit colour and streak colour means) is shown at the top of the Habits page | Should |
+| FR28 | Progress calendar: perfect days (every habit done) shown gold with a star, other days with some habits done shown green, grey for none, with arrows to earlier months | Should |
+| FR27 | Progress screen has a line chart of habits completed per day (7, 14 or 30 days) with a goal line, average, best day and trend | Should |
 
 ## Non-functional requirements
 | ID | Requirement |

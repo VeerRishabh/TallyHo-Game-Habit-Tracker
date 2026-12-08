@@ -44,7 +44,9 @@ data class HabitUi(
     val currentStreak: Int,
     val longestStreak: Int,
     val totalDone: Int,
-    val doneDays: Set<Long>
+    val doneDays: Set<Long>,
+    /** Share of the last 30 days this habit was done (0f..1f) */
+    val completion30: Float = 0f
 )
 
 data class UiState(
@@ -95,7 +97,7 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
     init { loadWeather() }
 
     fun loadWeather(force: Boolean = false) {
-        if (settings.familyMode.value) { // family-safe mode: no internet use
+        if (settings.familyMode.value || !settings.weatherEnabled.value) { // no internet use
             _weather.value = WeatherState.NoCity
             return
         }
@@ -145,7 +147,8 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
                 currentStreak = StreakCalculator.currentStreak(days, today),
                 longestStreak = StreakCalculator.longestStreak(days),
                 totalDone = days.size,
-                doneDays = days
+                doneDays = days,
+                completion30 = StreakCalculator.completionRate(days, h.createdEpochDay, today)
             )
         }
 
@@ -170,6 +173,10 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
 
     // Level-up celebration: shown once each time the level goes up (the last level is remembered on the phone)
     private val _levelUp = MutableStateFlow<Int?>(null)
+
+    // Counts celebrations (check-ins, level-ups, milestones); the screen plays confetti whenever it changes
+    private val _confetti = MutableStateFlow(0)
+    val confetti: StateFlow<Int> = _confetti
     val levelUp: StateFlow<Int?> = _levelUp
 
     init {
@@ -177,7 +184,10 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
             game.collect { g ->
                 if (g.badges.isEmpty()) return@collect // placeholder state before the real data has loaded
                 val last = settings.lastLevel.value
-                if (last in 1 until g.level) _levelUp.value = g.level
+                if (last in 1 until g.level) {
+                    _levelUp.value = g.level
+                    _confetti.value += 1
+                }
                 settings.setLastLevel(g.level)
             }
         }
@@ -303,6 +313,7 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
             val xp = if (done) XpCalculator.award(newStreak, harsh) else 0
             repo.setCompleted(item.habit.id, uiState.value.today, done, xp, harsh)
             if (done && !item.doneToday) {
+                _confetti.value += 1
                 if (newStreak in MILESTONES) {
                     _milestone.value = "$newStreak-day streak on ${item.habit.name}! \uD83C\uDF89"
                 }
@@ -313,6 +324,11 @@ class HabitViewModel(app: Application) : AndroidViewModel(app) {
     fun clearMilestone() { _milestone.value = null }
 
     fun setDark(value: Boolean) = settings.setDark(value)
+
+    fun setWeatherEnabled(on: Boolean) {
+        settings.setWeatherEnabled(on)
+        loadWeather(force = true)
+    }
 
     fun setFamilyMode(on: Boolean) {
         settings.setFamilyMode(on)
