@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -58,6 +59,7 @@ import com.example.tallyho.HabitUi
 import com.example.tallyho.HabitViewModel
 import com.example.tallyho.R
 import com.example.tallyho.data.Habit
+import com.example.tallyho.data.StreakTiers
 import kotlinx.coroutines.launch
 
 @Composable
@@ -68,6 +70,7 @@ fun TodayScreen(vm: HabitViewModel, onOpen: (Long) -> Unit) {
     val levelUp by vm.levelUp.collectAsStateWithLifecycle()
     val weatherState by vm.weather.collectAsStateWithLifecycle()
     val family by vm.settings.familyMode.collectAsStateWithLifecycle()
+    val weatherEnabled by vm.settings.weatherEnabled.collectAsStateWithLifecycle()
 
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -116,11 +119,56 @@ fun TodayScreen(vm: HabitViewModel, onOpen: (Long) -> Unit) {
                         }
                     }
                 }
-                item { HeroCard(game, doneCount, total) }
-                item { QuestsCard(doneCount, total) }
-                if (!family) {
-                    item { WeatherCard(weatherState, onRetry = { vm.loadWeather(force = true) }) }
+                if (!family && weatherEnabled) {
+                    item {
+                        WeatherCard(
+                            state = weatherState,
+                            onRetry = { vm.loadWeather(force = true) },
+                            onHide = { vm.setWeatherEnabled(false) }
+                        )
+                    }
                 }
+                item {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        RankMedal(game)
+                        Text(
+                            game.title,
+                            style = MaterialTheme.typography.headlineLarge,
+                            modifier = Modifier.semantics { heading() }
+                        )
+                        Text(
+                            "Level ${game.level} \u00B7 ${game.buddy.name} buddy",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        XpBar(game)
+                        Spacer(Modifier.height(16.dp))
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            StatTile(
+                                "Done today",
+                                "$doneCount/$total",
+                                MaterialTheme.colorScheme.primary,
+                                Modifier.weight(1f)
+                            )
+                            StatTile(
+                                "Best streak",
+                                "${game.bestStreak}",
+                                Color(StreakTiers.forStreak(game.bestStreak).colorArgb),
+                                Modifier.weight(1f)
+                            )
+                            StatTile(
+                                "Perfect days",
+                                "${game.perfectDays}",
+                                Color(0xFFB98700),
+                                Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+                item { QuestsCard(doneCount, total) }
                 item {
                     Text(
                         "Your habits",
