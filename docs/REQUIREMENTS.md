@@ -39,6 +39,7 @@ A student or young professional who wants to build 3–8 daily habits, see their
 | FR25 | Habits are sorted into groups by type (category) with a heading per group | Should |
 | FR26 | The colour key (what each habit colour and streak colour means) is shown at the top of the Habits page | Should |
 | FR28 | Progress calendar: perfect days (every habit done) shown gold with a star, other days with some habits done shown green, grey for none, with arrows to earlier months | Should |
+| FR29 | The app closes in a controlled way: Back on Home and an Exit button in Settings ask for confirmation, then close the app (data is already saved) | Must |
 | FR27 | Progress screen has a line chart of habits completed per day (7, 14 or 30 days) with a goal line, average, best day and trend | Should |
 
 ## Non-functional requirements

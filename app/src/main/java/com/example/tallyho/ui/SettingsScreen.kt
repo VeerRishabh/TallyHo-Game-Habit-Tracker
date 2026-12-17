@@ -36,6 +36,7 @@ import com.example.tallyho.HabitViewModel
 @Composable
 fun SettingsScreen(vm: HabitViewModel) {
     val context = LocalContext.current
+    var showExit by remember { mutableStateOf(false) }
     val dark by vm.settings.darkTheme.collectAsStateWithLifecycle()
     val family by vm.settings.familyMode.collectAsStateWithLifecycle()
     val weatherOn by vm.settings.weatherEnabled.collectAsStateWithLifecycle()
@@ -96,7 +97,12 @@ fun SettingsScreen(vm: HabitViewModel) {
                 TextButton(onClick = { vm.setReminder(reminderOn, (hour + 1) % 24) }) { Text("+") }
             }
         }
+
+        Spacer(Modifier.height(24.dp))
+        Button(onClick = { showExit = true }) { Text("Exit TallyHo") }
     }
+
+    if (showExit) ExitDialog(onDismiss = { showExit = false })
 }
 
 @Composable

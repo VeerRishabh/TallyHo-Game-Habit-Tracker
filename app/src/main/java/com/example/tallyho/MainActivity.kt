@@ -2,6 +2,7 @@ package com.example.tallyho
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,6 +40,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.tallyho.ui.ConfettiBurst
 import com.example.tallyho.ui.DetailScreen
+import com.example.tallyho.ui.ExitDialog
 import com.example.tallyho.ui.FriendsScreen
 import com.example.tallyho.ui.HabitsScreen
 import com.example.tallyho.ui.HomeScreen
@@ -65,6 +70,9 @@ fun TallyHoApp(vm: HabitViewModel = viewModel()) {
     TallyHoTheme(dark = dark) {
         val nav = rememberNavController()
         val route = nav.currentBackStackEntryAsState().value?.destination?.route
+        var showExit by remember { mutableStateOf(false) }
+        // Back on the Home screen asks before closing the app (controlled shutdown)
+        BackHandler(enabled = route == "home") { showExit = true }
         val tabs = listOf(
             Tab("home", "Home", Icons.Default.Home),
             Tab("habits", "Habits", Icons.Default.CheckCircle),
@@ -120,6 +128,8 @@ fun TallyHoApp(vm: HabitViewModel = viewModel()) {
             // Confetti floats above every screen
             ConfettiBurst(confetti)
         }
+
+        if (showExit) ExitDialog(onDismiss = { showExit = false })
 
         // Celebration pop-ups can appear on any screen
         levelUp?.let { level -> LevelUpDialog(level, onDismiss = { vm.dismissLevelUp() }) }

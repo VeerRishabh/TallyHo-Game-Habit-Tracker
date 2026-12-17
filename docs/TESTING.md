@@ -84,6 +84,8 @@ Fill in the **Result** column as you test on a real device/emulator. Screenshot 
 | 61 | Tick some but not all habits on a day | That day is green; unticked days are grey | |
 | 62 | Calendar arrows | Previous month works, the next arrow is disabled on the current month, future days are faded | |
 | 63 | TalkBack on a calendar day | Reads the date and either "perfect day", "x of y habits done" or "no habits ticked" | |
+| 64 | Press Back on the Home screen | A "Leave TallyHo?" dialog appears; Stay returns to Home | |
+| 65 | Confirm Exit (or Settings > Exit TallyHo > Exit), then reopen the app | The app closes completely; reopening shows all habits, XP and settings unchanged | |
 
 ## Bugs found and fixed in week 7
 1. **App left open past midnight showed yesterday's ticks.** "Today" was only recalculated when the database changed.
